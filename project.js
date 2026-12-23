@@ -5,11 +5,11 @@ const rl = readline.createInterface ({
 });
 
 const vehicles = [
-    { name:"Small car", pricePerDay: 45 },
-    { name:"Sedan", pricePerDay: 60 },
-    { name:"SUV", pricePerDay: 85 },
-    { name:"Luxury Car", pricePerDay: 120 },
-    { name:"Van", pricePerDay: 100 },
+    { name:"Small car", PricePerDay: 45 },
+    { name:"Sedan", PricePerDay: 60 },
+    { name:"SUV", PricePerDay: 85 },
+    { name:"Luxury Car", PricePerDay: 120 },
+    { name:"Van", PricePerDay: 100 },
 ];
 
 const services = [
@@ -80,7 +80,7 @@ function calculateCosts(){
     }
 
     let discount;
-    if(sumVehicles + sumServices >= 300){
+    if(sumVehicles >= 300){
         discount = 30;
     }else{
         discount = 0;
@@ -116,7 +116,7 @@ function printReceipt(){
 function askPayment(){
     rl.question("Enter your payment amount: $", function(answer){
         calculationResult.payment = Number(answer);
-        if(calculationResult.payment >= calculationResult.finalAmount){
+        if(calculationResult.payment < calculationResult.finalAmount){
             console.log(`The payment is insufficient. You need at least $${calculationResult.finalAmount}. Please try again.\n`);
             askPayment();
         }else{
