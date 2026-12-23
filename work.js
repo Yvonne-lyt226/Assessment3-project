@@ -1,9 +1,11 @@
+// Create readline interface for console input and output
 const readline = require("readline");
 const rl = readline.createInterface ({
     input: process.stdin,
     output: process.stdout
 });
 
+// Store all vehicle information including name and daily rental price
 const vehicles = [
     { name:"Small car", pricePerDay: 45 },
     { name:"Sedan", pricePerDay: 60 },
@@ -12,19 +14,26 @@ const vehicles = [
     { name:"Van", pricePerDay: 100 },
 ];
 
+// Store optional extra services and their prices
 const services = [
     { name:"GPS Navigation", price: 10 },
     { name:"Child Seat", price: 8 },
     { name:"Insurance", price: 15 }
 ];
 
+// Object to save all input data entered by the user
 let userInput = {};
+// Object to store all calculated results
 let calculationResult = {};
 
+// Array to store quantity of each vehicle
 userInput.vehicleQuantities = [];
+// Store rental days, initial value is 0
 userInput.rentalDays = 0;
+// Array to record whether each service is selected
 userInput.serviceChoices = [];
 
+// Array to store calculated cost for each vehicle type
 calculationResult.eachVehicleCost = [];
 calculationResult.vehicleTotal = 0;
 calculationResult.serviceTotal = 0;
@@ -33,6 +42,7 @@ calculationResult.finalAmount = 0;
 calculationResult.payment = 0;
 calculationResult.change = 0;
 
+// Recursion: ask for the quantity of each vehicle
 function askVehicleQuantity(CAR) {
     if(CAR >= vehicles.length){
         askRentalDays();
@@ -45,6 +55,7 @@ function askVehicleQuantity(CAR) {
     });
 }
 
+// Get rental day input from user
 function askRentalDays(){
     rl.question("How many days would you like to rent? ", function(answer){
         userInput.rentalDays = Number(answer);
@@ -52,6 +63,7 @@ function askRentalDays(){
     });
 }
 
+// Recursion: ask user whether to choose each extra service
 function askServiceChoice(SVC){
     if(SVC >= services.length){
         calculateCosts();
@@ -65,6 +77,7 @@ function askServiceChoice(SVC){
     });
 }
 
+// Calculate all fee: vehicle cost, service cost, discount and final payable amount
 function calculateCosts(){
     let sumVehicles = 0;
     let sumServices = 0;
@@ -93,6 +106,7 @@ function calculateCosts(){
     calculationResult.finalAmount = payableTotal;
 }
 
+// Print the complete rental receipt on console
 function printReceipt(){
     console.log("\n===== CITYDRIVE RENTAL RECEIPT =====");
     for(let i = 0; i < vehicles.length; i++){
@@ -113,6 +127,7 @@ function printReceipt(){
     console.log("-----------------------------------\n");
 }
 
+// Receive payment input, check if money is enough and calculate change
 function askPayment(){
     rl.question("Enter your payment amount: $", function(answer){
         calculationResult.payment = Number(answer);
@@ -129,5 +144,6 @@ function askPayment(){
     });
 }
 
+// Program starts here, show welcome message
 console.log("Welcome to CityDrive Car Rental!\n");
 askVehicleQuantity(0);
